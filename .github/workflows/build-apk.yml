@@ -182,16 +182,22 @@ jobs:
           done
           ls -la "$OUT"
           TAG="v${VERSION}"
+          NOTES="${RUNNER_TEMP}/release-notes.md"
+          {
+            echo "Signed ZoomJo VPN ${VERSION} APKs built from pinned Aether sources with the ZoomJo UI overlay."
+            echo
+            echo "Signer certificate SHA-256: \`EC054052350CEB1A26BD06350C0AA003C9BEADE4A7633B32F113D3EFEA6C89E2\`"
+            echo
+            echo "| File | SHA-256 |"
+            echo "| --- | --- |"
+            for f in "$OUT"/*.apk; do
+              echo "| \`$(basename "$f")\` | \`$(sha256sum "$f" | cut -d' ' -f1)\` |"
+            done
+          } > "$NOTES"
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release upload "$TAG" "$OUT"/*.apk --clobber
           else
             gh release create "$TAG" "$OUT"/*.apk \
               --title "ZoomJo VPN ${VERSION}" \
-              --notes "Signed ZoomJo VPN ${VERSION} APKs built from pinned Aether sources with the ZoomJo UI overlay.
-
-Signer certificate SHA-256: EC054052350CEB1A26BD06350C0AA003C9BEADE4A7633B32F113D3EFEA6C89E2
-
-| File | SHA-256 |
-| --- | --- |
-$(for f in "$OUT"/*.apk; do echo "| \`$(basename "$f")\` | \`$(sha256sum "$f" | cut -d' ' -f1)\` |"; done)"
+              --notes-file "$NOTES"
           fi
