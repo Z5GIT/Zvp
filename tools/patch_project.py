@@ -153,7 +153,7 @@ def main() -> None:
         "crash_title": "ZoomJo VPN stopped unexpectedly",
         "tagline": "Private connection, clearly.",
         "about_port_title": "Original Android app & integration — QW-AI-Code",
-        "about_port_note": "The Android source and original connection features are retained from QW-AI-Code's Aether app. ZoomJo adds this release's branding and redesigned interface; the engine authors are credited above.",
+        "about_port_note": "The Android app and original connection features come from the QW-AI-Code Aether project. This release adds ZoomJo branding and a redesigned interface; the engine authors are credited above.",
     }
     replacements_fa = {
         "app_name": "ZoomJo VPN",
