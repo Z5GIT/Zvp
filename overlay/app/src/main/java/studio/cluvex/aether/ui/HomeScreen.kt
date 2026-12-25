@@ -50,6 +50,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -120,7 +122,7 @@ fun HomeScreen(
                 ipInfo = ipInfo,
                 ipLoading = ipLoading,
                 onToggleConnection = onToggleConnection,
-                onOpenSettings = { openSettings() },
+                onOpenSettings = { openSettings(SettingsRoute.CONNECTION) },
                 presets = presets,
                 activePresetId = activePresetId,
                 onSelectPreset = onSelectPreset,
@@ -201,6 +203,13 @@ private fun HomePage(
         errorMessage != null -> errorMessage
         else -> stringResource(R.string.zoomjo_idle_description)
     }
+    val toggleContentDescription = stringResource(
+        when {
+            connected -> R.string.a11y_disconnect
+            busy -> R.string.a11y_cancel_connecting
+            else -> R.string.a11y_connect
+        },
+    )
 
     Column(
         modifier = Modifier.fillMaxSize().statusBarsPadding().padding(bottom = 88.dp)
@@ -223,7 +232,7 @@ private fun HomePage(
                 Text("VPN", color = Muted, fontSize = 10.sp, letterSpacing = 2.2.sp)
             }
             IconButton(onClick = onOpenSettings) {
-                Icon(Icons.Rounded.Settings, contentDescription = stringResource(R.string.zoomjo_settings), tint = Muted)
+                Icon(Icons.Rounded.Settings, contentDescription = stringResource(R.string.advanced_open), tint = Muted)
             }
         }
 
@@ -263,7 +272,9 @@ private fun HomePage(
         Spacer(Modifier.height(29.dp))
         Button(
             onClick = onToggleConnection,
-            modifier = Modifier.fillMaxWidth().height(58.dp),
+            modifier = Modifier.fillMaxWidth().height(58.dp).semantics {
+                contentDescription = toggleContentDescription
+            },
             shape = RoundedCornerShape(30.dp),
             colors = ButtonDefaults.buttonColors(
                 containerColor = if (connected) SurfaceTwo else Blue,
