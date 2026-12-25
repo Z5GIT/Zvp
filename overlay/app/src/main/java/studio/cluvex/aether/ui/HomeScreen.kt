@@ -116,6 +116,9 @@ fun HomeScreen(
             ZoomTab.HOME -> HomePage(
                 state = state,
                 profile = profile,
+                connectedSince = connectedSince,
+                ipInfo = ipInfo,
+                ipLoading = ipLoading,
                 onToggleConnection = onToggleConnection,
                 onOpenSettings = { openSettings() },
                 presets = presets,
@@ -160,6 +163,9 @@ fun HomeScreen(
 private fun HomePage(
     state: ConnectionState,
     profile: ConnectionProfile,
+    connectedSince: Long?,
+    ipInfo: IpEndpoint?,
+    ipLoading: Boolean,
     onToggleConnection: () -> Unit,
     onOpenSettings: () -> Unit,
     presets: List<ConnectionPreset>,
