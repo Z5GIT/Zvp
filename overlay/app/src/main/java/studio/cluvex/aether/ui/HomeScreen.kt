@@ -122,7 +122,7 @@ fun HomeScreen(
                 ipInfo = ipInfo,
                 ipLoading = ipLoading,
                 onToggleConnection = onToggleConnection,
-                onOpenSettings = { openSettings(SettingsRoute.CONNECTION) },
+                onOpenSettings = { openSettings() },
                 presets = presets,
                 activePresetId = activePresetId,
                 onSelectPreset = onSelectPreset,
