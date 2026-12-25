@@ -194,10 +194,11 @@ jobs:
               echo "| \`$(basename "$f")\` | \`$(sha256sum "$f" | cut -d' ' -f1)\` |"
             done
           } > "$NOTES"
-          if gh release view "$TAG" >/dev/null 2>&1; then
-            gh release upload "$TAG" "$OUT"/*.apk --clobber
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$OUT"/*.apk --clobber --repo "$GITHUB_REPOSITORY"
           else
             gh release create "$TAG" "$OUT"/*.apk \
+              --repo "$GITHUB_REPOSITORY" \
               --title "ZoomJo VPN ${VERSION}" \
               --notes-file "$NOTES"
           fi
