@@ -1,26 +1,22 @@
-# Build status — ZoomJo VPN 1.0
+# Build status — ZoomJo VPN 1.0.1
 
-**Status: source overlay and reproducible build bootstrap prepared. APK not built in this environment.**
+**Status: released.** Signed APKs are available on the [GitHub Releases page](https://github.com/Z5GIT/Zvp/releases/tag/v1.0.1).
 
-Completed:
-- Native Compose Home/Servers/Settings replacement UI.
-- Floating icon-only iOS-style capsule navigation.
-- Real Aether backend selection via the upstream `TransportBackend` enum.
-- Real Connect/Disconnect/Cancel callback wiring.
-- Existing connection preset callbacks retained.
-- Existing config import/subscription, diagnostics, settings and VPN service retained from upstream.
-- App ID/version/branding patching and ZoomJo-specific launcher icon.
-- Independent private release-key generator; upstream public CI signing key is not used.
-- Fail-closed build script requiring Aether, Psiphon, Xray, Lantern and Tor pluggable-transport native artifacts for all three ABIs.
+## Completed
 
-Checks completed:
-- Python syntax compilation for the patcher.
-- Bash syntax checks for all build scripts.
-- Patcher fixture test, Android XML parsing and resource-ID check.
+- ZoomJo Compose home, servers, and settings interface on the pinned Aether source.
+- Adaptive launcher icon based on the supplied ZoomJo artwork.
+- App identity `ir.zoomjo.vpn`, version `1.0.1`, and updated upgrade version code.
+- Signed APKs for ARM64, ARMv7, x86_64, and universal devices.
+- English and Persian project guides with installation troubleshooting.
 
-Not yet completed:
-- Gradle/Compose compilation against the full Aether checkout.
-- Native compilation with Android NDK, Rust and Go.
-- APK signing, emulator/device installation and live network tests.
+## Release checks
 
-The full build requires a configured desktop Android toolchain. The build script intentionally fails if a required native core is absent rather than packaging a nonfunctional button or a misleading partial build.
+- CI built all required native components for the supported ABIs.
+- Android unit tests completed successfully.
+- Release APK assembly completed successfully.
+- APK signatures and required native libraries were verified before publication.
+
+## Still worth testing on devices
+
+The build does not replace hands-on installation and network testing. Confirm installation and upgrade behavior on the target phone, then test VPN permission, Wi-Fi/mobile handoff, reconnect after network loss, and the connection methods you plan to use.
