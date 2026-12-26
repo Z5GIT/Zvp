@@ -1,86 +1,77 @@
-# ZoomJo VPN
+<div dir="rtl" align="center">
+  <img src="assets/zoomjo-logo.svg" width="128" height="128" alt="لوگوی ZoomJo VPN" />
+  <h1>ZoomJo VPN</h1>
+  <p><strong>رابطی ساده و امروزی برای نسخهٔ اندرویدی Aether</strong></p>
+  <p>
+    <a href="https://github.com/Z5GIT/Zvp/releases/latest"><img src="https://img.shields.io/github/v/release/Z5GIT/Zvp?style=for-the-badge&color=176BFF" alt="آخرین نسخه"></a>
+    <a href="https://github.com/Z5GIT/Zvp/actions/workflows/build-apk.yml"><img src="https://img.shields.io/github/actions/workflow/status/Z5GIT/Zvp/build-apk.yml?branch=main&style=for-the-badge&label=Build" alt="وضعیت ساخت"></a>
+  </p>
+  <p>
+    <a href="README.md">English</a> ·
+    <a href="https://github.com/Z5GIT/Zvp/releases">انتشارها</a> ·
+    <a href="https://github.com/Z5GIT/Zvp/issues">گزارش مشکل</a>
+  </p>
+</div>
 
-**یک رابط ساده و امروزی برای نسخهٔ اندرویدی Aether**
+---
 
-[![ساخت و انتشار APK](https://github.com/Z5GIT/Zvp/actions/workflows/build-apk.yml/badge.svg)](https://github.com/Z5GIT/Zvp/actions/workflows/build-apk.yml)
-[![آخرین نسخه](https://img.shields.io/github/v/release/Z5GIT/Zvp?label=دانلود)](https://github.com/Z5GIT/Zvp/releases/latest)
+<div align="center" dir="rtl">
+
+### آمار پروژه
+
+<a href="https://hits.sh/github.com/Z5GIT/Zvp/"><img src="https://hits.sh/github.com/Z5GIT/Zvp.svg?label=بازدید%20README&color=176BFF&style=for-the-badge" alt="بازدید README"></a>
+<a href="https://github.com/Z5GIT/Zvp/releases"><img src="https://img.shields.io/github/downloads/Z5GIT/Zvp/total?label=دانلود%20APK&style=for-the-badge&color=176BFF" alt="دانلود APK"></a>
+<img src="https://YOUR-WORKER-DOMAIN/badge/clicks.svg" alt="مجموع کلیک لینک‌ها">
+
+</div>
+
+> [!NOTE]
+> بازدید README با سرویس Hits و دانلود APK از آمار رسمی GitHub Releases خوانده می‌شود. شمارندهٔ کلیک پس از راه‌اندازی Cloudflare Worker موجود در پوشهٔ `tracking` فعال می‌شود. باید دامنهٔ Worker را جایگزین `YOUR-WORKER-DOMAIN` کنید و لینک‌های README را از مسیر آن عبور دهید. GitHub اجازهٔ اجرای اسکریپت شمارش کلیک در README را نمی‌دهد.
+
+## دانلود
+
+[![دریافت آخرین APK](https://img.shields.io/badge/Download-Latest%20APK-176BFF?style=for-the-badge&logo=android&logoColor=white)](https://github.com/Z5GIT/Zvp/releases/latest)
+
+فایل APK مناسب دستگاه را از [صفحهٔ انتشارهای GitHub](https://github.com/Z5GIT/Zvp/releases/latest) دریافت کنید. برای بیشتر گوشی‌های جدید، نسخهٔ **`arm64-v8a`** مناسب است. اگر معماری دستگاه را نمی‌دانید، **`universal`** را انتخاب کنید.
 
 > [!IMPORTANT]
-> **برای نصب برنامه:** فایل APK را از [صفحهٔ انتشارها](https://github.com/Z5GIT/Zvp/releases/latest) بگیرید. این مخزن شامل سورس و ابزار ساخت است، نه فایل آمادهٔ نصب.
->
-> برای بیشتر گوشی‌های جدید، نسخهٔ **`arm64-v8a`** مناسب است. اگر معماری گوشی‌تان را نمی‌دانید، نسخهٔ **`universal`** را انتخاب کنید.
+> این مخزن شامل سورس و اسکریپت‌های ساخت است، نه فایل آمادهٔ نصب. نسخه‌های قابل نصب در بخش Releases منتشر می‌شوند.
 
-## ZoomJo چیست؟
+## دربارهٔ پروژه
 
-ZoomJo ظاهر برنامهٔ اندرویدی Aether را بازطراحی می‌کند و در عین حال مسیرهای اتصال و تنظیمات هسته را حفظ می‌کند. وضعیت صفحهٔ اصلی از خود برنامه می‌آید؛ سرعت، موقعیت یا وضعیت اتصال ساختگی نمایش داده نمی‌شود.
+ZoomJo رابط برنامهٔ اندرویدی Aether را بازطراحی می‌کند و مسیرهای اتصال و تنظیماتی را که در سورس بالادست وجود دارند حفظ می‌کند. وضعیت اتصال و اطلاعات زنده باید از خود برنامه دریافت شوند، نه از مقادیر نمایشی و ثابت.
 
-در این نسخه، روش‌های اتصال موجود در سورس ثابت‌شدهٔ Aether، واردکردن کانفیگ‌های اختصاصی Xray، پروفایل‌های ذخیره‌شده و صفحه‌های تنظیمات و عیب‌یابی بالادست در دسترس هستند. Lantern در پروژهٔ اصلی آزمایشی محسوب می‌شود.
+روش‌های اتصال قابل استفاده به امکانات موجود در نسخهٔ مشخص‌شدهٔ سورس بالادست و مواردی که در نسخهٔ فعلی با موفقیت ساخته شده‌اند محدود هستند. برای جزئیات، یادداشت انتشار و وضعیت ساخت را بررسی کنید.
 
 > [!WARNING]
-> کارکرد هیچ روش یا سرویس VPN روی همهٔ شبکه‌ها تضمین‌شده نیست؛ دسترس‌پذیری به سرویس انتخاب‌شده، زیرساخت آن و شرایط شبکه بستگی دارد. موتور OpenVPN در این نسخه وجود ندارد.
+> دسترس‌پذیری VPN به سرویس انتخاب‌شده، زیرساخت آن و شرایط شبکه بستگی دارد. هیچ روش اتصالی روی همهٔ شبکه‌ها تضمین‌شده نیست.
 
 ## نصب
 
-۱. وارد [صفحهٔ آخرین نسخه](https://github.com/Z5GIT/Zvp/releases/latest) شوید.
+۱. وارد [صفحهٔ آخرین انتشار](https://github.com/Z5GIT/Zvp/releases/latest) شوید.
 
-۲. فایل مناسب گوشی را دانلود کنید. بیشتر گوشی‌ها از `arm64-v8a` استفاده می‌کنند؛ اگر مطمئن نیستید، `universal` را بگیرید.
+۲. فایل APK مناسب دستگاه را دریافت کنید. بیشتر گوشی‌های جدید از `arm64-v8a` استفاده می‌کنند؛ اگر مطمئن نیستید، `universal` را انتخاب کنید.
 
-۳. فایل دانلودشده را باز کنید و اگر اندروید اجازه خواست، نصب برنامه از همان مرورگر یا فایل‌منیجر را مجاز کنید.
+۳. فایل را باز کنید و مراحل نصب اندروید را انجام دهید.
 
-حداقل نسخهٔ پشتیبانی‌شده **Android 8.0 (API 26)** است.
-
-### اگر اندروید خطای نصب یا «مشکل در تجزیهٔ بسته» می‌دهد
-
-- مطمئن شوید دانلود کامل شده است. فایل‌ها حجیم‌اند؛ آن‌ها را مستقیم از GitHub Releases بگیرید و از پیش‌نمایش یا نسخهٔ ناقصِ ارسال‌شده در پیام‌رسان استفاده نکنید.
-- اگر از معماری گوشی مطمئن نیستید، فایل `universal` را امتحان کنید.
-- بررسی کنید گوشی Android 8.0 یا جدیدتر داشته باشد.
-- اگر نسخهٔ قبلی ZoomJo نصب است و پیام تعارض امضا می‌بینید، نسخهٔ قبلی را حذف و سپس APK جدید را نصب کنید. **حذف برنامه، اطلاعات محلی همان برنامه را پاک می‌کند.**
-
-اگر خطا ادامه داشت، متن دقیق پیام اندروید، مدل گوشی و نسخهٔ اندروید را همراه گزارش بفرستید؛ این اطلاعات تشخیص فایل ناقص، ناسازگاری دستگاه یا تعارض امضا را آسان می‌کند.
+در مستندات فعلی پروژه، حداقل نسخهٔ پشتیبانی‌شده **Android 8.0 (API 26)** اعلام شده است. برای تغییرات احتمالی، یادداشت انتشار را بررسی کنید.
 
 ## ساخت از سورس
 
-اسکریپت ساخت، نسخهٔ مشخصی از Aether را دریافت می‌کند، تغییرات رابط ZoomJo را اعمال می‌کند، کتابخانه‌های Native موردنیاز را می‌سازد، تست‌های واحد را اجرا می‌کند و در پایان APKهای امضاشده را می‌سازد. اگر یکی از اجزای ضروری ساخته نشود، خروجی ناقص تولید نمی‌شود.
-
-### پیش‌نیازها
-
-- JDK 17
-- Android SDK Platform 35 و Android NDK 26.3
-- Go نسخهٔ 1.22 یا جدیدتر
-- Rust و targetهای اندروید `aarch64-linux-android`، `armv7-linux-androideabi` و `x86_64-linux-android`
-- `cargo-ndk`، Git، Python 3، `curl` و `unzip`
-
-ساخت روی Linux یا macOS پیشنهاد می‌شود. در Windows از محیط Bash سازگار، مانند WSL، استفاده کنید.
-
-### اجرای ساخت
-
-از پوشهٔ استخراج‌شده اجرا کنید:
+از دستورالعمل‌ها و اسکریپت‌های ساخت موجود در مخزن استفاده کنید:
 
 ```bash
 bash tools/build.sh
 ```
 
-در اولین اجرا، اسکریپت یک کلید خصوصی امضا می‌سازد و برای آن رمز می‌خواهد. از keystore و فایل `keystore.properties` نسخهٔ پشتیبان امن بگیرید و آن‌ها را در Git یا فضای عمومی قرار ندهید.
+کلید امضا و فایل `keystore.properties` را خصوصی نگه دارید و هرگز آن‌ها را در مخزن عمومی قرار ندهید.
 
-پس از ساخت موفق، APKها در این مسیر قرار می‌گیرند:
+## اطلاعات پروژه
 
-```text
-work/Aether/app/build/outputs/apk/release/
-```
-
-## مشخصات پروژه
-
+- **مخزن:** [Z5GIT/Zvp](https://github.com/Z5GIT/Zvp)
 - **شناسهٔ برنامه:** `ir.zoomjo.vpn`
-- **نسخهٔ فعلی سورس:** 1.0.1
-- **حداقل نسخهٔ اندروید:** 8.0 (API 26)
-- **سورس بالادست ثابت‌شده:** [Aether](https://github.com/QW-AI-Code/Aether)، commit `01c5c93669977f81b589082f3c48169f2d15662d`
+- **پروژهٔ بالادست:** [Aether](https://github.com/QW-AI-Code/Aether)
 
-## مجوز و قدردانی
+## مجوز
 
-ZoomJo پروژه‌ای مستقل است و انتشار رسمی Aether، Psiphon، Lantern یا Tor نیست. مجوز پروژهٔ بالادست Aether، AGPL-3.0-or-later است و بعضی اجزای همراه مجوز جداگانه دارند. هنگام بازنشر نسخهٔ تغییریافته، اعلان‌های لازم را نگه دارید و تعهدهای انتشار سورس مربوط به هر جزء را رعایت کنید.
-
-جزئیات بیشتر در [THIRD_PARTY_AND_LICENSES.md](THIRD_PARTY_AND_LICENSES.md) و مخزن بالادست آمده است.
-
-## راهنماهای دیگر
-
-راهنمای انگلیسی در [README.md](README.md) است. برای محدودهٔ طراحی و پیاده‌سازی، [PROJECT_PLAN.md](PROJECT_PLAN.md) و [BUILD_STATUS.md](BUILD_STATUS.md) را ببینید.
+ZoomJo پروژه‌ای مستقل است و انتشار رسمی Aether یا سرویس‌های دیگر نیست. برای اطلاع از مجوزها و شرایط بازنشر، فایل `THIRD_PARTY_AND_LICENSES.md` و مخزن پروژهٔ بالادست را بررسی کنید.
