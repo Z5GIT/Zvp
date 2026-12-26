@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Apply the ZoomJo v1.0 branding/UI overlay to a pinned Aether source checkout."""
+"""Apply the ZoomJo v1.0.1 branding/UI overlay to a pinned Aether source checkout."""
 from __future__ import annotations
 
 import re
@@ -128,10 +128,10 @@ def main() -> None:
     gradle = project / "app/build.gradle.kts"
     replace_once(gradle, r'applicationId\s*=\s*"studio\.cluvex\.aether"',
                  'applicationId = "ir.zoomjo.vpn"', "applicationId")
-    replace_once(gradle, r'versionCode\s*=\s*22\b', 'versionCode = 1', "versionCode")
-    replace_once(gradle, r'versionName\s*=\s*"1\.9\.0"', 'versionName = "1.0.0"', "versionName")
+    replace_once(gradle, r'versionCode\s*=\s*22\b', 'versionCode = 2', "versionCode")
+    replace_once(gradle, r'versionName\s*=\s*"1\.9\.0"', 'versionName = "1.0.1"', "versionName")
 
-    (project / "PATCHLEVEL").write_text("1.0.0-zoomjo.1\n", encoding="utf-8")
+    (project / "PATCHLEVEL").write_text("1.0.1-zoomjo.1\n", encoding="utf-8")
 
     en_file = project / "app/src/main/res/values/strings.xml"
     fa_file = project / "app/src/main/res/values-fa/strings.xml"
@@ -188,8 +188,8 @@ def main() -> None:
             ignore_text += ("\n" if ignore_text and not ignore_text.endswith("\n") else "") + item + "\n"
     ignore.write_text(ignore_text, encoding="utf-8")
 
-    print("ZoomJo v1.0 overlay applied.")
-    print("Package: ir.zoomjo.vpn | Version: 1.0.0 | Upstream namespace retained for source compatibility.")
+    print("ZoomJo v1.0.1 overlay applied.")
+    print("Package: ir.zoomjo.vpn | Version: 1.0.1 | Upstream namespace retained for source compatibility.")
     print("Next: create a private release keystore, build all native engines, then run Gradle tests/build.")
 
 

@@ -1,4 +1,4 @@
-# ZoomJo VPN 1.0 — build plan and implementation record
+# ZoomJo VPN 1.0.1 — build plan and implementation record
 
 ## Architecture decision
 
@@ -8,11 +8,11 @@ This reduces integration risk and avoids advertising an engine that is not actua
 
 ## Product scope
 
-| Area | v1.0 implementation |
+| Area | v1.0.1 implementation |
 |---|---|
 | Platform | Native Android, Kotlin, Jetpack Compose |
 | Application ID | `ir.zoomjo.vpn` |
-| Version | `1.0.0` / versionCode `1` |
+| Version | `1.0.1` / versionCode `2` |
 | Upstream source | Aether commit `01c5c93669977f81b589082f3c48169f2d15662d` |
 | Aether core | `2.5.0` in the pinned checkout |
 | UI | Minimal dark iOS-inspired layout, electric-blue accent |
