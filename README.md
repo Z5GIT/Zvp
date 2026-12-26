@@ -1,84 +1,75 @@
-# ZoomJo VPN
+<div align="center">
+  <img src="assets/zoomjo-logo.svg" width="128" height="128" alt="ZoomJo VPN" />
+  <h1>ZoomJo VPN</h1>
+  <p><strong>A clean Android VPN interface built on the Aether project.</strong></p>
+  <p>
+    <a href="https://github.com/Z5GIT/Zvp/releases/latest"><img src="https://img.shields.io/github/v/release/Z5GIT/Zvp?style=for-the-badge&color=176BFF" alt="Latest release"></a>
+    <a href="https://img.shields.io/github/actions/workflow/status/Z5GIT/Zvp/build-apk.yml?branch=main&style=for-the-badge&label=Build"><img src="https://img.shields.io/github/actions/workflow/status/Z5GIT/Zvp/build-apk.yml?branch=main&style=for-the-badge&label=Build" alt="Build status"></a>
+  </p>
+  <p>
+    <a href="README_FA.md">فارسی</a> ·
+    <a href="https://github.com/Z5GIT/Zvp/releases">Releases</a> ·
+    <a href="https://github.com/Z5GIT/Zvp/issues">Report an issue</a>
+  </p>
+</div>
 
-**A clean Android VPN interface, built on the Aether project.**
+---
 
-[![Build and publish APKs](https://github.com/Z5GIT/Zvp/actions/workflows/build-apk.yml/badge.svg)](https://github.com/Z5GIT/Zvp/actions/workflows/build-apk.yml)
-[![Latest release](https://img.shields.io/github/v/release/Z5GIT/Zvp?label=download)](https://github.com/Z5GIT/Zvp/releases/latest)
+<div align="center">
+
+### Project statistics
+
+<a href="https://hits.sh/github.com/Z5GIT/Zvp/"><img src="https://hits.sh/github.com/Z5GIT/Zvp.svg?label=README%20views&color=176BFF&style=for-the-badge" alt="README views"></a>
+<a href="https://github.com/Z5GIT/Zvp/releases"><img src="https://img.shields.io/github/downloads/Z5GIT/Zvp/total?label=APK%20downloads&style=for-the-badge&color=176BFF" alt="APK downloads"></a>
+<img src="https://YOUR-WORKER-DOMAIN/badge/clicks.svg" alt="All tracked link clicks">
+
+</div>
+
+> [!NOTE]
+> README views are counted by Hits and APK downloads come from GitHub Releases. The click badge becomes active after deploying the included Cloudflare Worker and replacing `YOUR-WORKER-DOMAIN` with its address. Route the README links through that Worker to count their clicks. GitHub Markdown cannot run client-side tracking scripts.
+
+## Download
+
+[![Download latest APK](https://img.shields.io/badge/Download-Latest%20APK-176BFF?style=for-the-badge&logo=android&logoColor=white)](https://github.com/Z5GIT/Zvp/releases/latest)
+
+Download the APK that matches your device from [GitHub Releases](https://github.com/Z5GIT/Zvp/releases/latest). Most modern Android phones use **`arm64-v8a`**. If you are unsure, choose **`universal`**.
 
 > [!IMPORTANT]
-> **Want to install the app?** Download an APK from [Releases](https://github.com/Z5GIT/Zvp/releases/latest). This repository is the source and build setup, not a ready-to-install APK.
->
-> For most modern Android phones, choose **`arm64-v8a`**. If you are unsure which version your device needs, use **`universal`**.
+> This repository contains source code and build scripts, not a ready-to-install APK. Installable builds are published in Releases.
 
-## What is ZoomJo?
+## About
 
-ZoomJo gives the Aether Android app a refreshed interface while keeping its underlying connection flows and settings. The home screen uses the connection state reported by the app; it does not invent connection status, speed, or location data.
+ZoomJo refreshes the Android Aether app interface while retaining the connection flows and settings provided by its upstream source. Connection state and other live values should come from the app itself, not hard-coded demo values.
 
-The app supports the connection backends available in the pinned Aether source, custom Xray configuration imports, saved connection profiles, and the upstream settings and diagnostics screens. Lantern is marked experimental by the upstream project.
+The supported connection methods are limited to those present in the pinned upstream source and successfully built in the current release. Check the release notes and build status before relying on a particular backend.
 
 > [!WARNING]
-> A VPN app cannot promise that every provider or connection method will work on every network. Availability depends on the selected service, its infrastructure, and local network conditions. OpenVPN is not included in this release.
+> VPN availability depends on the selected service, its infrastructure, and network conditions. No connection method is guaranteed to work on every network.
 
-## Installing
+## Installation
 
 1. Open [the latest release](https://github.com/Z5GIT/Zvp/releases/latest).
-2. Download the APK that matches your phone. Most phones use `arm64-v8a`; `universal` is the simplest fallback.
-3. Open the downloaded file and, if Android asks, allow your browser or file manager to install apps from that source.
+2. Download the APK matching your device. Use `arm64-v8a` for most modern phones, or `universal` if you are unsure.
+3. Open the downloaded file and follow Android's installation prompts.
 
-The minimum supported Android version is **Android 8.0 (API 26)**.
-
-### If Android says it cannot install the package
-
-- Make sure the download completed. APKs are large; download directly from GitHub Releases rather than opening a preview or an incomplete copy from a messenger.
-- Try the `universal` APK if you are unsure which CPU architecture your phone uses.
-- Check that the phone runs Android 8.0 or later.
-- If an earlier ZoomJo build is already installed and Android reports a signature conflict, uninstall that copy and then install the new APK. **Uninstalling removes that app's local data.**
-
-If it still fails, share the exact Android error text and your phone model/Android version. Those details help distinguish an incomplete download, an unsupported device, and a signing conflict.
+The project's existing documentation identifies **Android 8.0 (API 26)** as the minimum supported version. Check the release notes for changes.
 
 ## Building from source
 
-The build scripts fetch a pinned Aether revision, apply the ZoomJo overlay, build the required native components, run the app's unit tests, and assemble signed release APKs. A missing required native library stops the build rather than producing an incomplete app.
-
-### Requirements
-
-- JDK 17
-- Android SDK Platform 35 and Android NDK 26.3
-- Go 1.22 or newer
-- Rust with the Android targets `aarch64-linux-android`, `armv7-linux-androideabi`, and `x86_64-linux-android`
-- `cargo-ndk`, Git, Python 3, `curl`, and `unzip`
-
-Linux or macOS is recommended. On Windows, use a compatible Bash environment such as WSL.
-
-### Build steps
-
-From the extracted source directory, run:
+Use the repository's build instructions and scripts:
 
 ```bash
 bash tools/build.sh
 ```
 
-On the first build, the script creates a private signing key and asks you to choose a password. Keep the keystore and `keystore.properties` backed up somewhere secure; never commit or upload them.
+Keep signing keys and `keystore.properties` private. Never commit them to the repository.
 
-When the build succeeds, APKs are written to:
+## Project information
 
-```text
-work/Aether/app/build/outputs/apk/release/
-```
-
-## Project details
-
+- **Repository:** [Z5GIT/Zvp](https://github.com/Z5GIT/Zvp)
 - **Application ID:** `ir.zoomjo.vpn`
-- **Current source version:** 1.0.1
-- **Minimum Android:** 8.0 (API 26)
-- **Pinned upstream source:** [Aether](https://github.com/QW-AI-Code/Aether), commit `01c5c93669977f81b589082f3c48169f2d15662d`
+- **Upstream project:** [Aether](https://github.com/QW-AI-Code/Aether)
 
-## Licensing and attribution
+## Licensing
 
-ZoomJo is an independent project and is not an official release of Aether, Psiphon, Lantern, or Tor. The upstream Aether project is licensed under AGPL-3.0-or-later; bundled components may have their own licenses. When redistributing a modified build, retain required notices and follow the source-distribution terms that apply to each component.
-
-See [THIRD_PARTY_AND_LICENSES.md](THIRD_PARTY_AND_LICENSES.md) and the upstream project for license details.
-
-## More information
-
-The Persian guide is in [README_FA.md](README_FA.md). For design and implementation scope, see [PROJECT_PLAN.md](PROJECT_PLAN.md) and [BUILD_STATUS.md](BUILD_STATUS.md).
+ZoomJo is an independent project, not an official release of Aether or any other upstream service. Review `THIRD_PARTY_AND_LICENSES.md` and the upstream repository for applicable licenses and redistribution requirements.
